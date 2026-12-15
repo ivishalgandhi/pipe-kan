@@ -1,0 +1,23 @@
+schema: 1
+name: pipe-kan
+purpose: Local Kanban over jira-cli or Plane with an ACP agent side panel.
+owner: vishal
+host:
+  sot: github
+  repo: ivishalgandhi/pipe-kan
+language:
+  - typescript
+status: active
+capabilities:
+  - id: acp.client
+    summary: Server-side ACP session client (@agentclientprotocol/sdk 1.4.0) with one active session and text-parsed tool calls.
+    reuse: pattern
+    entrypoint: src/server/agent/session.ts
+interfaces:
+  - kind: acp-client
+    protocol: agent-client-protocol
+    entrypoint: src/server/agent/session.ts
+    doc: docs/adr/0010-agent-sidepanel-via-acp.md
+protocols:
+  - agent-client-protocol
+consumes: []
